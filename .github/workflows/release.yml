@@ -2,6 +2,10 @@ name: release
 
 on:
   push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -72,16 +76,8 @@ jobs:
           path: "iloader-export-*"
           if-no-files-found: error
 
-  release:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v8
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
         with:
           pattern: iloader-export-*
           path: dist
-
-      - uses: softprops/action-gh-release@v3
-        with:
-          files: dist/*/*
-          generate_release_notes: true
